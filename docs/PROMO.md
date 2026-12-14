@@ -6,6 +6,8 @@
 
 **Turn your idle screen into a clock.** A Windows screensaver that shows the clock.greatjin.net clock, full screen.
 
+![The screensaver with the video background on](images/screensaver-video.png)
+
 ## Short post (chat / social)
 
 > 🕒 **ClockSaverGreatJIN** — a Windows screensaver that turns your monitor into a big, beautiful clock while you're away.
@@ -28,6 +30,12 @@ It fits meeting-room displays, office lobby screens and the spare monitor on you
 - **Keeps ticking offline** — if the site can't be reached, a built-in clock takes over.
 - **Lightweight mode** — on PCs with shaky graphics drivers, turn off "hardware acceleration" and "play videos" to lighten the load.
 - **Any web page works** — change the address to use a dashboard, a photo page or any other site as your screensaver.
+
+### Screenshots
+
+| Video background off (lightweight mode) | Settings |
+|---|---|
+| ![The screensaver showing only the clock, no video](images/screensaver-plain.png) | ![ClockSaverGreatJIN Settings window](images/settings-en.png) |
 
 ### Install in 3 steps
 
