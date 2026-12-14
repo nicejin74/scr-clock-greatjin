@@ -7,6 +7,8 @@ You can also point it at any other web page in the settings.
 The interface switches between English and Korean automatically.
 Built with WinForms + WebView2 as a single .NET 10 executable (no .NET install needed).
 
+![The screensaver with the video background on](docs/images/screensaver-video.png)
+
 ## Download and install
 
 1. Download `ClockSaverGreatJIN-<version>-win-x64.zip` from
@@ -23,6 +25,8 @@ Requirements: Windows 10/11 x64 and the Microsoft Edge WebView2 Runtime (include
 You don't need to install .NET.
 
 ## Settings
+
+![ClockSaverGreatJIN Settings window](docs/images/settings-en.png)
 
 - **Web page address**: the page the screen saver shows. Saved in `%LOCALAPPDATA%\ClockSaver\settings.json`.
 - **Set up on the site…**: opens the page in a normal browser window that shares the screen saver's WebView2 profile.

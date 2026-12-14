@@ -7,6 +7,8 @@
 한국어/영어 자동 전환.
 WinForms + WebView2, .NET 10 단일 실행 파일(.NET 설치 없이 동작).
 
+![동영상 배경을 켠 화면보호기](docs/images/screensaver-video.png)
+
 ## 다운로드와 설치
 
 1. [Releases](https://github.com/nicejin74/scr-clock-greatjin/releases/latest)에서
@@ -23,6 +25,8 @@ WinForms + WebView2, .NET 10 단일 실행 파일(.NET 설치 없이 동작).
 .NET은 설치하지 않아도 된다.
 
 ## 설정
+
+![ClockSaverGreatJIN 설정 창](docs/images/settings-ko.png)
 
 - **웹페이지 주소**: 화면보호기에 띄울 주소. `%LOCALAPPDATA%\ClockSaver\settings.json`에 저장.
 - **사이트에서 설정하기…**: 화면보호기와 같은 WebView2 프로필로 페이지를 일반 브라우저 창에서 연다.
