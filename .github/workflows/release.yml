@@ -47,4 +47,18 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" ClockSaverGreatJIN-*.zip --title "ClockSaverGreatJIN $GITHUB_REF_NAME" --generate-notes
+        run: |
+          img="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_REF_NAME/docs/images"
+          cat > notes.md <<EOF
+          ![ClockSaverGreatJIN]($img/screensaver-video.png)
+
+          | Video off / 동영상 끔 | Settings / 설정 |
+          |---|---|
+          | ![Video off]($img/screensaver-plain.png) | ![Settings]($img/settings-en.png) |
+
+          - Install: unzip, move \`ClockSaverGreatJIN.scr\` to a folder where it will stay, right-click → **Install**.
+          - 설치: 압축을 풀고 \`ClockSaverGreatJIN.scr\`을 계속 둘 폴더로 옮긴 뒤 우클릭 → **설치**.
+          - See [README](https://github.com/$GITHUB_REPOSITORY#readme) · [한국어](https://github.com/$GITHUB_REPOSITORY/blob/main/README.ko.md)
+
+          EOF
+          gh release create "$GITHUB_REF_NAME" ClockSaverGreatJIN-*.zip --title "ClockSaverGreatJIN $GITHUB_REF_NAME" --notes-file notes.md --generate-notes
