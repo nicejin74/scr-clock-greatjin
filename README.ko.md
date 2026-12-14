@@ -80,4 +80,6 @@ git tag v1.2.3 && git push origin v1.2.3
 
 ## 라이선스
 
+홍보자료: [docs/PROMO.ko.md](docs/PROMO.ko.md)
+
 Copyright (c) 2026 greatjin. All rights reserved. 공식 배포 바이너리를 내려받아 쓰는 것만 허용된다. 자세한 내용은 [LICENSE](LICENSE).

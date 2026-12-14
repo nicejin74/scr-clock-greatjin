@@ -80,4 +80,6 @@ git tag v1.2.3 && git push origin v1.2.3
 
 ## License
 
+Press kit: [docs/PROMO.md](docs/PROMO.md)
+
 Copyright (c) 2026 greatjin. All rights reserved. You may only download and use the officially released binaries. See [LICENSE](LICENSE).
