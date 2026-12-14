@@ -13,9 +13,9 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
@@ -37,7 +37,7 @@ jobs:
           Copy-Item README.md, LICENSE pkg\
           Compress-Archive -Path pkg\* -DestinationPath "ClockSaver-${{ steps.ver.outputs.version }}-win-x64.zip"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ClockSaver-${{ steps.ver.outputs.version }}-win-x64
           path: ClockSaver-*.zip
