@@ -29,6 +29,12 @@ You don't need to install .NET.
   Settings you change on the site (localStorage, cookies) carry over to the screen saver,
   and when you close the window, its last address (including the query string) goes into the address box.
   clock.greatjin.net keeps its settings in both the address query and localStorage, so either way works.
+- **Use graphics hardware acceleration** (on by default): turn it off if your graphics driver is unstable
+  (for example, the screen goes black or the driver stops responding while the screen saver runs).
+  WebView2 then runs with `--disable-gpu` and draws everything, video included, on the CPU.
+- **Play videos** (on by default): turn it off to show the clock without its video background
+  (the screen saver opens clock.greatjin.net with `video=none`; your saved site settings stay as they are),
+  and to stop any video or YouTube/Vimeo player on other pages. This takes the most load off the graphics card.
 
 ## Language
 

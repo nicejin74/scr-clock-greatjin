@@ -9,15 +9,17 @@ namespace ClockSaver;
 internal sealed class BrowserForm : Form
 {
     private readonly string _startUrl;
+    private readonly bool _hardwareAcceleration;
     private readonly TextBox _address = new() { Dock = DockStyle.Fill, Margin = new Padding(4, 6, 4, 6) };
     private readonly WebView2 _web = new() { Dock = DockStyle.Fill };
 
     /// <summary>창을 닫을 때 보고 있던 주소.</summary>
     public string? FinalUrl { get; private set; }
 
-    public BrowserForm(string url)
+    public BrowserForm(string url, bool hardwareAcceleration)
     {
         _startUrl = url;
+        _hardwareAcceleration = hardwareAcceleration;
 
         Text = Strings.BrowserTitle;
         StartPosition = FormStartPosition.CenterParent;
@@ -55,7 +57,7 @@ internal sealed class BrowserForm : Form
         base.OnLoad(e);
         _address.Text = _startUrl;
 
-        var env = await Program.CreateEnvironment();
+        var env = await Program.CreateEnvironment(_hardwareAcceleration);
         if (env is null)
         {
             MessageBox.Show(this, Strings.WebViewMissing, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);

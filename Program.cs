@@ -13,7 +13,7 @@ internal static class Program
         switch (mode)
         {
             case 's':
-                RunScreenSaver(Settings.Load().Url);
+                RunScreenSaver(Settings.Load());
                 break;
             case 'p':
                 if (hwnd != IntPtr.Zero)
@@ -41,13 +41,14 @@ internal static class Program
         return (mode, hwnd);
     }
 
-    private static void RunScreenSaver(string url)
+    private static void RunScreenSaver(Settings settings)
     {
         // WebView2 환경은 모니터들이 함께 씀. 런타임이 없으면 null → 기본 시계로 대체.
-        Task<CoreWebView2Environment?> env = CreateEnvironment();
+        Task<CoreWebView2Environment?> env = CreateEnvironment(settings.HardwareAcceleration);
+        var url = settings.ScreenSaverUrl();
 
         var forms = Screen.AllScreens
-            .Select(s => new ScreenSaverForm(s.Bounds, url, env))
+            .Select(s => new ScreenSaverForm(s.Bounds, url, settings.PlayVideo, env))
             .ToList();
 
         foreach (var f in forms)
@@ -62,12 +63,14 @@ internal static class Program
         Application.Run();
     }
 
-    public static async Task<CoreWebView2Environment?> CreateEnvironment()
+    /// <param name="hardwareAcceleration">false면 그래픽카드를 쓰지 않고 CPU로 그린다(동영상 디코딩 포함).</param>
+    public static async Task<CoreWebView2Environment?> CreateEnvironment(bool hardwareAcceleration)
     {
         try
         {
             Directory.CreateDirectory(Settings.WebViewDataFolder);
-            return await CoreWebView2Environment.CreateAsync(null, Settings.WebViewDataFolder);
+            var options = hardwareAcceleration ? null : new CoreWebView2EnvironmentOptions("--disable-gpu");
+            return await CoreWebView2Environment.CreateAsync(null, Settings.WebViewDataFolder, options);
         }
         catch
         {

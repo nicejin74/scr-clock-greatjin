@@ -22,6 +22,25 @@ internal sealed class ScreenSaverForm : Form
         })();
         """;
 
+    // 동영상을 끄면: 페이지의 video/audio와 유튜브·비메오 iframe을 멈추고 없앤다(나중에 추가되는 것 포함).
+    private const string NoVideoScript = """
+        (() => {
+          const embed = /(^|\.)(youtube\.com|youtube-nocookie\.com|vimeo\.com)$/;
+          const isVideo = el => el.matches('video, audio')
+            || (el.matches('iframe') && (() => { try { return embed.test(new URL(el.src).hostname); } catch { return false; } })());
+          const drop = el => {
+            if (el.matches('video, audio')) { try { el.pause(); el.removeAttribute('src'); el.load(); } catch {} }
+            el.remove();
+          };
+          const sweep = root => root.querySelectorAll?.('video, audio, iframe').forEach(el => { if (isVideo(el)) drop(el); });
+          new MutationObserver(records => {
+            for (const r of records) for (const n of r.addedNodes)
+              if (n.nodeType === 1) { if (isVideo(n)) drop(n); else sweep(n); }
+          }).observe(document, { childList: true, subtree: true });
+          sweep(document);
+        })();
+        """;
+
     // 오프라인일 때 보여줄 기본 시계
     private const string FallbackHtml = """
         <!DOCTYPE html><html><head><meta charset="utf-8"><style>
@@ -39,15 +58,17 @@ internal sealed class ScreenSaverForm : Form
         """;
 
     private readonly string _url;
+    private readonly bool _playVideo;
     private readonly Task<CoreWebView2Environment?> _environment;
     private readonly WebView2 _web = new() { Dock = DockStyle.Fill, DefaultBackgroundColor = Color.Black, Visible = false };
     private readonly System.Windows.Forms.Timer _repaint = new() { Interval = 1000 };
     private bool _webReady;
     private bool _fallbackShown;
 
-    public ScreenSaverForm(Rectangle bounds, string url, Task<CoreWebView2Environment?> environment)
+    public ScreenSaverForm(Rectangle bounds, string url, bool playVideo, Task<CoreWebView2Environment?> environment)
     {
         _url = url;
+        _playVideo = playVideo;
         _environment = environment;
 
         FormBorderStyle = FormBorderStyle.None;
@@ -94,6 +115,7 @@ internal sealed class ScreenSaverForm : Form
         settings.IsSwipeNavigationEnabled = false;
 
         await core.AddScriptToExecuteOnDocumentCreatedAsync(InputScript);
+        if (!_playVideo) await core.AddScriptToExecuteOnDocumentCreatedAsync(NoVideoScript);
         core.WebMessageReceived += (_, _) => Close();
         core.NewWindowRequested += (_, a) => a.Handled = true;
         core.NavigationCompleted += (_, a) =>

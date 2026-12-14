@@ -33,6 +33,12 @@ internal static class Strings
     public static string UrlLabel => T("화면보호기에 표시할 웹페이지 주소", "Web page to show as the screen saver");
     public static string OpenSite => T("사이트에서 설정하기…", "Set up on the site…");
     public static string Reset => T("기본값", "Default");
+    public static string Acceleration => T(
+        "그래픽카드 가속 사용 (그래픽 드라이버가 불안정하면 끄세요)",
+        "Use hardware acceleration (turn off if graphics are unstable)");
+    public static string PlayVideo => T(
+        "동영상 재생 (시계 사이트의 동영상 배경 포함)",
+        "Play videos (including the clock site's video background)");
     public static string Ok => T("확인", "OK");
     public static string Cancel => T("취소", "Cancel");
     public static string Help => T(

@@ -4,6 +4,8 @@ namespace ClockSaver;
 internal sealed class SettingsForm : Form
 {
     private readonly Settings _settings;
+    private readonly CheckBox _acceleration = new() { Text = Strings.Acceleration, AutoSize = true, Margin = new Padding(3, 12, 3, 0) };
+    private readonly CheckBox _playVideo = new() { Text = Strings.PlayVideo, AutoSize = true, Margin = new Padding(3, 4, 3, 0) };
     private readonly TextBox _url = new() { Width = 520, Anchor = AnchorStyles.Left | AnchorStyles.Right, Margin = new Padding(3, 4, 3, 8) };
 
     public SettingsForm(Settings settings)
@@ -22,6 +24,8 @@ internal sealed class SettingsForm : Form
         Font = new Font("Segoe UI", 9f);
 
         _url.Text = settings.Url;
+        _acceleration.Checked = settings.HardwareAcceleration;
+        _playVideo.Checked = settings.PlayVideo;
 
         var openSite = new Button { Text = Strings.OpenSite, AutoSize = true };
         openSite.Click += (_, _) => OpenSite();
@@ -41,6 +45,8 @@ internal sealed class SettingsForm : Form
         layout.Controls.Add(new Label { Text = Strings.UrlLabel, AutoSize = true });
         layout.Controls.Add(_url);
         layout.Controls.Add(Row(FlowDirection.LeftToRight, openSite, reset));
+        layout.Controls.Add(_acceleration);
+        layout.Controls.Add(_playVideo);
         layout.Controls.Add(new Label
         {
             AutoSize = true,
@@ -76,7 +82,7 @@ internal sealed class SettingsForm : Form
             return;
         }
 
-        using var browser = new BrowserForm(url);
+        using var browser = new BrowserForm(url, _acceleration.Checked);
         browser.ShowDialog(this);
         if (browser.FinalUrl is { } final)
             _url.Text = final;
@@ -92,6 +98,8 @@ internal sealed class SettingsForm : Form
         }
 
         _settings.Url = url;
+        _settings.HardwareAcceleration = _acceleration.Checked;
+        _settings.PlayVideo = _playVideo.Checked;
         try
         {
             _settings.Save();
