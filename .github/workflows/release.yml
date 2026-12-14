@@ -33,18 +33,18 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory pkg | Out-Null
-          Copy-Item publish\ClockSaver.exe pkg\ClockSaver.scr
-          Copy-Item README.md, LICENSE pkg\
-          Compress-Archive -Path pkg\* -DestinationPath "ClockSaver-${{ steps.ver.outputs.version }}-win-x64.zip"
+          Copy-Item publish\ClockSaverGreatJIN.exe pkg\ClockSaverGreatJIN.scr
+          Copy-Item README.md, README.ko.md, LICENSE pkg\
+          Compress-Archive -Path pkg\* -DestinationPath "ClockSaverGreatJIN-${{ steps.ver.outputs.version }}-win-x64.zip"
 
       - uses: actions/upload-artifact@v7
         with:
-          name: ClockSaver-${{ steps.ver.outputs.version }}-win-x64
-          path: ClockSaver-*.zip
+          name: ClockSaverGreatJIN-${{ steps.ver.outputs.version }}-win-x64
+          path: ClockSaverGreatJIN-*.zip
 
       - name: Create release
         if: github.ref_type == 'tag'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" ClockSaver-*.zip --title "ClockSaver $GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" ClockSaverGreatJIN-*.zip --title "ClockSaverGreatJIN $GITHUB_REF_NAME" --generate-notes

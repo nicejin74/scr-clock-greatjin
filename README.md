@@ -1,74 +1,77 @@
-# ClockSaver
+# ClockSaverGreatJIN
 
-[clock.greatjin.net](https://clock.greatjin.net) 시계를 전체 화면으로 띄우는 Windows 화면보호기.
-설정에서 다른 웹페이지 주소로 바꿀 수도 있다.
-한국어/영어 자동 전환.
-WinForms + WebView2, .NET 10 단일 실행 파일(.NET 설치 없이 동작).
+**English** | [한국어](README.ko.md)
 
-## 다운로드와 설치
+A Windows screen saver that shows the [clock.greatjin.net](https://clock.greatjin.net) clock full screen.
+You can also point it at any other web page in the settings.
+The interface switches between English and Korean automatically.
+Built with WinForms + WebView2 as a single .NET 10 executable (no .NET install needed).
 
-1. [Releases](../../releases/latest)에서 `ClockSaver-<버전>-win-x64.zip`을 받아 압축을 푼다.
-2. `ClockSaver.scr`을 계속 둘 폴더로 옮긴다 (예: `%LOCALAPPDATA%\ClockSaver\`).
-   화면보호기는 이 파일을 그 자리에서 실행하므로, 다운로드 폴더처럼 정리될 수 있는 곳은 피한다.
-3. 파일 우클릭 → **설치(Install)**. 화면보호기 설정 창이 열리며 ClockSaver가 선택된다.
-4. **설정** 버튼으로 주소를 바꾸거나 사이트에서 시계를 설정하고, **미리 보기**로 확인.
+## Download and install
 
-> **"Windows의 PC 보호" 경고가 뜨면**: 코드 서명이 없는 파일이라 처음 실행할 때 SmartScreen이 막을 수 있다.
-> **추가 정보 → 실행**을 누르거나, 압축을 풀기 전에 zip 파일 우클릭 → **속성 → 차단 해제**를 체크한다.
+1. Download `ClockSaverGreatJIN-<version>-win-x64.zip` from
+   [Releases](https://github.com/nicejin74/scr-clock-greatjin/releases/latest) and unzip it.
+2. Move `ClockSaverGreatJIN.scr` to a folder where it can stay (for example `%LOCALAPPDATA%\ClockSaver\`).
+   Windows runs the screen saver from that spot, so avoid folders that get cleaned up, such as Downloads.
+3. Right-click the file → **Install**. The Screen Saver Settings window opens with ClockSaverGreatJIN selected.
+4. Use **Settings** to change the address or set up the clock on the site, then **Preview** to check it.
 
-요구 사항: Windows 10/11 x64, Microsoft Edge WebView2 런타임(Windows 11과 최신 Windows 10에는 기본 포함).
-.NET은 설치하지 않아도 된다.
+> **If you see "Windows protected your PC"**: the file isn't code-signed, so SmartScreen may stop it the first time.
+> Click **More info → Run anyway**, or before unzipping, right-click the zip → **Properties** → check **Unblock**.
 
-## 빌드
+Requirements: Windows 10/11 x64 and the Microsoft Edge WebView2 Runtime (included with Windows 11 and up-to-date Windows 10).
+You don't need to install .NET.
 
-.NET 10 SDK가 필요하다.
+## Settings
+
+- **Web page address**: the page the screen saver shows. Saved in `%LOCALAPPDATA%\ClockSaver\settings.json`.
+- **Set up on the site…**: opens the page in a normal browser window that shares the screen saver's WebView2 profile.
+  Settings you change on the site (localStorage, cookies) carry over to the screen saver,
+  and when you close the window, its last address (including the query string) goes into the address box.
+  clock.greatjin.net keeps its settings in both the address query and localStorage, so either way works.
+
+## Language
+
+The interface is in Korean if either the Windows **display language** or the **regional format** is Korean,
+and in English otherwise (so English Windows with the region set to Korea shows Korean).
+
+- Settings window, browser window and error messages: all strings are in `Strings.cs`, in Korean and English.
+- Default address: `https://clock.greatjin.net/ko/` in Korean, `https://clock.greatjin.net/` in English.
+  An address you've already saved isn't changed.
+- Date in the built-in offline clock: follows the language above.
+- For testing, set the environment variable `CLOCKSAVER_LANG=ko` or `en` to force a language.
+
+## Behavior
+
+| Argument | What it does |
+|---|---|
+| `/s` | Shows the page full screen on every monitor |
+| `/p <hwnd>` | Preview in the Screen Saver Settings window (a simple clock) |
+| `/c`, no argument | Settings window |
+
+- Moving the mouse more than 12 px, or any key, click or wheel input, ends the screen saver.
+- If the page can't be reached, a built-in clock is shown instead; without the WebView2 Runtime, the window draws a clock itself.
+- WebView2 data is stored in `%LOCALAPPDATA%\ClockSaver\WebView2`.
+
+## Build
+
+Requires the .NET 10 SDK.
 
 ```powershell
 dotnet publish -c Release -o dist
-Rename-Item dist\ClockSaver.exe ClockSaver.scr
+Rename-Item dist\ClockSaverGreatJIN.exe ClockSaverGreatJIN.scr
 ```
 
-WSL에서는 Windows 쪽 dotnet으로 빌드하는 `./build.sh`를 쓴다 (→ `dist/ClockSaver.scr`).
+From WSL, `./build.sh` builds with the Windows-side dotnet (→ `dist/ClockSaverGreatJIN.scr`).
 
-## 릴리스
+## Release
 
-`v1.2.3` 형식의 태그를 푸시하면 GitHub Actions가 빌드해서 Release에 zip을 올린다.
+Pushing a tag like `v1.2.3` makes GitHub Actions build and attach the zip to a GitHub Release.
 
 ```bash
 git tag v1.2.3 && git push origin v1.2.3
 ```
 
-## 설정
+## License
 
-- **웹페이지 주소**: 화면보호기에 띄울 주소. `%LOCALAPPDATA%\ClockSaver\settings.json`에 저장.
-- **사이트에서 설정하기…**: 화면보호기와 같은 WebView2 프로필로 페이지를 일반 브라우저 창에서 연다.
-  사이트 안에서 바꾼 설정(localStorage, 쿠키)이 화면보호기에도 그대로 적용되고,
-  창을 닫으면 마지막 주소(쿼리 포함)가 주소 칸에 들어온다.
-  clock.greatjin.net은 설정을 주소 쿼리와 localStorage 양쪽에 저장하므로 어느 쪽이든 반영된다.
-
-## 언어
-
-Windows **표시 언어**나 **지역 형식** 중 하나라도 한국어면 한국어, 그 밖에는 영어로 나온다.
-(영어 Windows에 지역만 한국으로 둔 경우도 한국어)
-
-- 설정 창·브라우저 창·오류 문구: `Strings.cs`에 한국어/영어로 모여 있다.
-- 기본 주소: 한국어면 `https://clock.greatjin.net/ko/`, 영어면 `https://clock.greatjin.net/`.
-  이미 저장한 주소는 바뀌지 않는다.
-- 오프라인 내장 시계의 날짜 표기: 위에서 정한 언어를 따른다.
-- 테스트용으로 환경 변수 `CLOCKSAVER_LANG=ko` 또는 `en`을 주면 언어를 강제할 수 있다.
-
-## 동작
-
-| 인자 | 동작 |
-|---|---|
-| `/s` | 모든 모니터에 전체 화면으로 표시 |
-| `/p <hwnd>` | 설정 창 미리보기 (간단한 시계) |
-| `/c`, 인자 없음 | 설정 창 |
-
-- 마우스를 12px 넘게 움직이거나, 키·클릭·휠 입력이 있으면 종료.
-- 페이지에 접속할 수 없으면 내장 시계로 대체, WebView2 런타임이 없으면 창이 직접 시계를 그림.
-- WebView2 데이터는 `%LOCALAPPDATA%\ClockSaver\WebView2`에 저장.
-
-## 라이선스
-
-Copyright (c) 2026 greatjin. All rights reserved. 공식 배포 바이너리를 내려받아 쓰는 것만 허용된다. 자세한 내용은 [LICENSE](LICENSE).
+Copyright (c) 2026 greatjin. All rights reserved. You may only download and use the officially released binaries. See [LICENSE](LICENSE).

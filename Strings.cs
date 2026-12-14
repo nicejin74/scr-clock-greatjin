@@ -29,7 +29,7 @@ internal static class Strings
     public static string DefaultUrl => T("https://clock.greatjin.net/ko/", "https://clock.greatjin.net/");
 
     // 설정 창
-    public static string SettingsTitle => T("ClockSaver 설정", "ClockSaver Settings");
+    public static string SettingsTitle => T("ClockSaverGreatJIN 설정", "ClockSaverGreatJIN Settings");
     public static string UrlLabel => T("화면보호기에 표시할 웹페이지 주소", "Web page to show as the screen saver");
     public static string OpenSite => T("사이트에서 설정하기…", "Set up on the site…");
     public static string Reset => T("기본값", "Default");

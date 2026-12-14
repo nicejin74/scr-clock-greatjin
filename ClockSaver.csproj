@@ -6,7 +6,14 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyName>ClockSaver</AssemblyName>
+    <!-- 파일 이름 = Windows 화면보호기 목록에 보이는 이름 -->
+    <AssemblyName>ClockSaverGreatJIN</AssemblyName>
+    <AssemblyTitle>ClockSaverGreatJIN</AssemblyTitle>
+    <Product>ClockSaverGreatJIN</Product>
+    <Company>GreatJIN</Company>
+    <Authors>GreatJIN</Authors>
+    <Copyright>Copyright (c) 2026 greatjin. All rights reserved.</Copyright>
+    <Description>Windows screen saver for clock.greatjin.net</Description>
     <RootNamespace>ClockSaver</RootNamespace>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <!-- WSL/Linux에서도 빌드할 수 있게 -->
