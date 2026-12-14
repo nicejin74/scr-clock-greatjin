@@ -1,0 +1,50 @@
+name: Release
+
+# v1.0.0 같은 태그를 올리면 빌드해서 GitHub Release에 zip을 올린다.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Version
+        id: ver
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then v="${GITHUB_REF_NAME#v}"; else v="0.0.0-dev.${GITHUB_RUN_NUMBER}"; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Publish
+        run: dotnet publish ClockSaver.csproj -c Release -o publish -p:Version=${{ steps.ver.outputs.version }}
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory pkg | Out-Null
+          Copy-Item publish\ClockSaver.exe pkg\ClockSaver.scr
+          Copy-Item README.md pkg\
+          Compress-Archive -Path pkg\* -DestinationPath "ClockSaver-${{ steps.ver.outputs.version }}-win-x64.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClockSaver-${{ steps.ver.outputs.version }}-win-x64
+          path: ClockSaver-*.zip
+
+      - name: Create release
+        if: github.ref_type == 'tag'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" ClockSaver-*.zip --title "ClockSaver $GITHUB_REF_NAME" --generate-notes
