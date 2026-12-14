@@ -1,0 +1,30 @@
+Copyright (c) 2026 greatjin. All rights reserved.
+
+ClockSaver의 소스 코드와 바이너리에 대한 모든 권리는 저작권자(greatjin)에게 있습니다.
+
+허용되는 것
+- 이 저장소의 Releases에서 공식 배포한 바이너리를 내려받아 개인 또는 조직의 컴퓨터에
+  화면보호기로 설치하고 사용하는 것.
+
+허용되지 않는 것 (저작권자의 사전 서면 허락이 없는 한)
+- 소스 코드나 바이너리를 복제, 수정, 2차적 저작물 작성, 재배포, 판매, 재라이선스하는 것.
+
+이 소프트웨어는 "있는 그대로" 제공되며, 명시적이든 묵시적이든 어떠한 보증도 하지 않습니다.
+저작권자는 이 소프트웨어의 사용으로 생긴 어떠한 손해에도 책임지지 않습니다.
+
+---
+
+Copyright (c) 2026 greatjin. All rights reserved.
+
+All rights in the ClockSaver source code and binaries are held by the copyright holder (greatjin).
+
+Permitted
+- Downloading the binaries officially published in this repository's Releases and installing
+  and using them as a screen saver on personal or organizational computers.
+
+Not permitted without the copyright holder's prior written permission
+- Copying, modifying, creating derivative works of, redistributing, selling or sublicensing
+  the source code or binaries.
+
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT
+SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY DAMAGES ARISING FROM THE USE OF THIS SOFTWARE.

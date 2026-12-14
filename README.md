@@ -68,3 +68,7 @@ Windows **표시 언어**나 **지역 형식** 중 하나라도 한국어면 한
 - 마우스를 12px 넘게 움직이거나, 키·클릭·휠 입력이 있으면 종료.
 - 페이지에 접속할 수 없으면 내장 시계로 대체, WebView2 런타임이 없으면 창이 직접 시계를 그림.
 - WebView2 데이터는 `%LOCALAPPDATA%\ClockSaver\WebView2`에 저장.
+
+## 라이선스
+
+Copyright (c) 2026 greatjin. All rights reserved. 공식 배포 바이너리를 내려받아 쓰는 것만 허용된다. 자세한 내용은 [LICENSE](LICENSE).
